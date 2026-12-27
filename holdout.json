@@ -1,0 +1,1208 @@
+{
+  "simulated": true,
+  "selectionWindow": 1,
+  "selectionPrefillRate": 32,
+  "comparison": "Fastest observed p95 meeting the limit in each held-out window",
+  "results": [
+    {
+      "service": "code",
+      "speed": 1,
+      "rate": 32,
+      "limit": 50,
+      "chunk": 1024,
+      "pass": 11,
+      "wins": 11,
+      "penalty": 0,
+      "rows": [
+        {
+          "window": 2,
+          "chosenP95": 477.3275,
+          "worstGap": 36,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 477.3275
+        },
+        {
+          "window": 3,
+          "chosenP95": 2244.3165,
+          "worstGap": 37.5,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 2244.3165
+        },
+        {
+          "window": 4,
+          "chosenP95": 3712.8915,
+          "worstGap": 37.5,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 3712.8915
+        },
+        {
+          "window": 5,
+          "chosenP95": 1616.6275,
+          "worstGap": 37.5,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 1616.6275
+        },
+        {
+          "window": 6,
+          "chosenP95": 3060.57425,
+          "worstGap": 37,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 3060.57425
+        },
+        {
+          "window": 7,
+          "chosenP95": 721.3225,
+          "worstGap": 37.5,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 721.3225
+        },
+        {
+          "window": 8,
+          "chosenP95": 592.079,
+          "worstGap": 37,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 592.079
+        },
+        {
+          "window": 9,
+          "chosenP95": 1301.2315,
+          "worstGap": 37.5,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 1301.2315
+        },
+        {
+          "window": 10,
+          "chosenP95": 3662.6885,
+          "worstGap": 37.5,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 3662.6885
+        },
+        {
+          "window": 11,
+          "chosenP95": 2718.93475,
+          "worstGap": 37.5,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 2718.93475
+        },
+        {
+          "window": 12,
+          "chosenP95": 3637.5025,
+          "worstGap": 37.5,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 3637.5025
+        }
+      ]
+    },
+    {
+      "service": "code",
+      "speed": 1,
+      "rate": 24,
+      "limit": 50,
+      "chunk": 1024,
+      "pass": 11,
+      "wins": 11,
+      "penalty": 0,
+      "rows": [
+        {
+          "window": 2,
+          "chosenP95": 727.219333,
+          "worstGap": 47.166667,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 727.219333
+        },
+        {
+          "window": 3,
+          "chosenP95": 4857.554667,
+          "worstGap": 48.166667,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 4857.554667
+        },
+        {
+          "window": 4,
+          "chosenP95": 5281.963,
+          "worstGap": 48.166667,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 5281.963
+        },
+        {
+          "window": 5,
+          "chosenP95": 2701.096333,
+          "worstGap": 48.166667,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 2701.096333
+        },
+        {
+          "window": 6,
+          "chosenP95": 4125.918,
+          "worstGap": 47.666667,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 4125.918
+        },
+        {
+          "window": 7,
+          "chosenP95": 1373.088667,
+          "worstGap": 48.166667,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 1373.088667
+        },
+        {
+          "window": 8,
+          "chosenP95": 1008.958333,
+          "worstGap": 48.166667,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 1008.958333
+        },
+        {
+          "window": 9,
+          "chosenP95": 2750.08,
+          "worstGap": 48.166667,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 2750.08
+        },
+        {
+          "window": 10,
+          "chosenP95": 5378.876,
+          "worstGap": 48.166667,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 5378.876
+        },
+        {
+          "window": 11,
+          "chosenP95": 4101.072,
+          "worstGap": 48.166667,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 4101.072
+        },
+        {
+          "window": 12,
+          "chosenP95": 5931.741333,
+          "worstGap": 48.166667,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 5931.741333
+        }
+      ]
+    },
+    {
+      "service": "code",
+      "speed": 1,
+      "rate": 16,
+      "limit": 50,
+      "chunk": 1024,
+      "pass": 0,
+      "wins": 0,
+      "penalty": null,
+      "rows": [
+        {
+          "window": 2,
+          "chosenP95": 1387.9385,
+          "worstGap": 69.5,
+          "pass": false,
+          "oracleChunk": 512,
+          "oracleP95": 1555.212
+        },
+        {
+          "window": 3,
+          "chosenP95": 10151.641,
+          "worstGap": 69.5,
+          "pass": false,
+          "oracleChunk": 512,
+          "oracleP95": 10456.141
+        },
+        {
+          "window": 4,
+          "chosenP95": 9177.1525,
+          "worstGap": 69.5,
+          "pass": false,
+          "oracleChunk": 512,
+          "oracleP95": 9399.3775
+        },
+        {
+          "window": 5,
+          "chosenP95": 5088.4505,
+          "worstGap": 69.5,
+          "pass": false,
+          "oracleChunk": 512,
+          "oracleP95": 5261.7005
+        },
+        {
+          "window": 6,
+          "chosenP95": 6256.6055,
+          "worstGap": 69,
+          "pass": false,
+          "oracleChunk": 512,
+          "oracleP95": 6443.4305
+        },
+        {
+          "window": 7,
+          "chosenP95": 4346.2365,
+          "worstGap": 69.5,
+          "pass": false,
+          "oracleChunk": 512,
+          "oracleP95": 4596.2365
+        },
+        {
+          "window": 8,
+          "chosenP95": 3100.385,
+          "worstGap": 69.5,
+          "pass": false,
+          "oracleChunk": 512,
+          "oracleP95": 3261.112
+        },
+        {
+          "window": 9,
+          "chosenP95": 5767.144,
+          "worstGap": 69.5,
+          "pass": false,
+          "oracleChunk": 512,
+          "oracleP95": 5998.144
+        },
+        {
+          "window": 10,
+          "chosenP95": 8811.251,
+          "worstGap": 69.5,
+          "pass": false,
+          "oracleChunk": 512,
+          "oracleP95": 8944.626
+        },
+        {
+          "window": 11,
+          "chosenP95": 7076.443,
+          "worstGap": 69.5,
+          "pass": false,
+          "oracleChunk": 512,
+          "oracleP95": 7159.784
+        },
+        {
+          "window": 12,
+          "chosenP95": 10738.959,
+          "worstGap": 69.5,
+          "pass": false,
+          "oracleChunk": 512,
+          "oracleP95": 10980.597
+        }
+      ]
+    },
+    {
+      "service": "code",
+      "speed": 4,
+      "rate": 32,
+      "limit": 50,
+      "chunk": 1024,
+      "pass": 11,
+      "wins": 11,
+      "penalty": 0,
+      "rows": [
+        {
+          "window": 2,
+          "chosenP95": 3326.6965,
+          "worstGap": 37.5,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 3326.6965
+        },
+        {
+          "window": 3,
+          "chosenP95": 8845.879,
+          "worstGap": 37.5,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 8845.879
+        },
+        {
+          "window": 4,
+          "chosenP95": 7966.9315,
+          "worstGap": 37.5,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 7966.9315
+        },
+        {
+          "window": 5,
+          "chosenP95": 3902.58,
+          "worstGap": 37.5,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 3902.58
+        },
+        {
+          "window": 6,
+          "chosenP95": 6522.4585,
+          "worstGap": 37.5,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 6522.4585
+        },
+        {
+          "window": 7,
+          "chosenP95": 5955.322,
+          "worstGap": 37.5,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 5955.322
+        },
+        {
+          "window": 8,
+          "chosenP95": 6482.978,
+          "worstGap": 37.5,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 6482.978
+        },
+        {
+          "window": 9,
+          "chosenP95": 5885.15175,
+          "worstGap": 37.5,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 5885.15175
+        },
+        {
+          "window": 10,
+          "chosenP95": 7505.1745,
+          "worstGap": 37.5,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 7505.1745
+        },
+        {
+          "window": 11,
+          "chosenP95": 4804.3295,
+          "worstGap": 37.5,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 4804.3295
+        },
+        {
+          "window": 12,
+          "chosenP95": 9645.71325,
+          "worstGap": 37.5,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 9645.71325
+        }
+      ]
+    },
+    {
+      "service": "code",
+      "speed": 4,
+      "rate": 24,
+      "limit": 50,
+      "chunk": 1024,
+      "pass": 11,
+      "wins": 11,
+      "penalty": 0,
+      "rows": [
+        {
+          "window": 2,
+          "chosenP95": 4842.47775,
+          "worstGap": 48.166667,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 4842.47775
+        },
+        {
+          "window": 3,
+          "chosenP95": 11463.1915,
+          "worstGap": 48.166667,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 11463.1915
+        },
+        {
+          "window": 4,
+          "chosenP95": 10655.421083,
+          "worstGap": 48.166667,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 10655.421083
+        },
+        {
+          "window": 5,
+          "chosenP95": 5537.17375,
+          "worstGap": 48.166667,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 5537.17375
+        },
+        {
+          "window": 6,
+          "chosenP95": 9433.718917,
+          "worstGap": 48.166667,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 9433.718917
+        },
+        {
+          "window": 7,
+          "chosenP95": 8959.91575,
+          "worstGap": 48.166667,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 8959.91575
+        },
+        {
+          "window": 8,
+          "chosenP95": 9134.561333,
+          "worstGap": 48.166667,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 9134.561333
+        },
+        {
+          "window": 9,
+          "chosenP95": 7769.831,
+          "worstGap": 48.166667,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 7769.831
+        },
+        {
+          "window": 10,
+          "chosenP95": 9895.747417,
+          "worstGap": 48.166667,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 9895.747417
+        },
+        {
+          "window": 11,
+          "chosenP95": 6212.308667,
+          "worstGap": 48.166667,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 6212.308667
+        },
+        {
+          "window": 12,
+          "chosenP95": 12241.21325,
+          "worstGap": 48.166667,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 12241.21325
+        }
+      ]
+    },
+    {
+      "service": "code",
+      "speed": 4,
+      "rate": 16,
+      "limit": 50,
+      "chunk": 1024,
+      "pass": 0,
+      "wins": 0,
+      "penalty": null,
+      "rows": [
+        {
+          "window": 2,
+          "chosenP95": 8723.14,
+          "worstGap": 69.5,
+          "pass": false,
+          "oracleChunk": 512,
+          "oracleP95": 9044.2855
+        },
+        {
+          "window": 3,
+          "chosenP95": 16697.8165,
+          "worstGap": 69.5,
+          "pass": false,
+          "oracleChunk": 512,
+          "oracleP95": 17002.3165
+        },
+        {
+          "window": 4,
+          "chosenP95": 16049.13675,
+          "worstGap": 69.5,
+          "pass": false,
+          "oracleChunk": 512,
+          "oracleP95": 16379.30525
+        },
+        {
+          "window": 5,
+          "chosenP95": 9225.50925,
+          "worstGap": 69.5,
+          "pass": false,
+          "oracleChunk": 512,
+          "oracleP95": 9408.2175
+        },
+        {
+          "window": 6,
+          "chosenP95": 15430.23975,
+          "worstGap": 69.5,
+          "pass": false,
+          "oracleChunk": 512,
+          "oracleP95": 15828.044
+        },
+        {
+          "window": 7,
+          "chosenP95": 14971.10325,
+          "worstGap": 69.5,
+          "pass": false,
+          "oracleChunk": 512,
+          "oracleP95": 15339.85325
+        },
+        {
+          "window": 8,
+          "chosenP95": 14435.728,
+          "worstGap": 69.5,
+          "pass": false,
+          "oracleChunk": 512,
+          "oracleP95": 14696.478
+        },
+        {
+          "window": 9,
+          "chosenP95": 11891.7305,
+          "worstGap": 69.5,
+          "pass": false,
+          "oracleChunk": 512,
+          "oracleP95": 12087.63425
+        },
+        {
+          "window": 10,
+          "chosenP95": 14676.89325,
+          "worstGap": 69.5,
+          "pass": false,
+          "oracleChunk": 512,
+          "oracleP95": 14954.33075
+        },
+        {
+          "window": 11,
+          "chosenP95": 9028.267,
+          "worstGap": 69.5,
+          "pass": false,
+          "oracleChunk": 512,
+          "oracleP95": 9163.767
+        },
+        {
+          "window": 12,
+          "chosenP95": 17432.21325,
+          "worstGap": 69.5,
+          "pass": false,
+          "oracleChunk": 512,
+          "oracleP95": 17728.21325
+        }
+      ]
+    },
+    {
+      "service": "chat",
+      "speed": 1,
+      "rate": 32,
+      "limit": 50,
+      "chunk": 1024,
+      "pass": 11,
+      "wins": 10,
+      "penalty": 0.227273,
+      "rows": [
+        {
+          "window": 2,
+          "chosenP95": 4012.61575,
+          "worstGap": 37.5,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 4012.61575
+        },
+        {
+          "window": 3,
+          "chosenP95": 4312.3395,
+          "worstGap": 37.5,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 4312.3395
+        },
+        {
+          "window": 4,
+          "chosenP95": 1669.00575,
+          "worstGap": 37.5,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 1669.00575
+        },
+        {
+          "window": 5,
+          "chosenP95": 5292.84825,
+          "worstGap": 37.5,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 5292.84825
+        },
+        {
+          "window": 6,
+          "chosenP95": 1308.83025,
+          "worstGap": 37.5,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 1308.83025
+        },
+        {
+          "window": 7,
+          "chosenP95": 1774.1595,
+          "worstGap": 37.5,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 1774.1595
+        },
+        {
+          "window": 8,
+          "chosenP95": 3415.47825,
+          "worstGap": 37.5,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 3415.47825
+        },
+        {
+          "window": 9,
+          "chosenP95": 1051.04325,
+          "worstGap": 37.5,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 1051.04325
+        },
+        {
+          "window": 10,
+          "chosenP95": 4417.1265,
+          "worstGap": 37.5,
+          "pass": true,
+          "oracleChunk": 512,
+          "oracleP95": 4414.6265
+        },
+        {
+          "window": 11,
+          "chosenP95": 2003.058,
+          "worstGap": 37.5,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 2003.058
+        },
+        {
+          "window": 12,
+          "chosenP95": 1246.39175,
+          "worstGap": 37.5,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 1246.39175
+        }
+      ]
+    },
+    {
+      "service": "chat",
+      "speed": 1,
+      "rate": 24,
+      "limit": 50,
+      "chunk": 1024,
+      "pass": 11,
+      "wins": 11,
+      "penalty": 0,
+      "rows": [
+        {
+          "window": 2,
+          "chosenP95": 5027.065,
+          "worstGap": 48.166667,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 5027.065
+        },
+        {
+          "window": 3,
+          "chosenP95": 5836.971,
+          "worstGap": 48.166667,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 5836.971
+        },
+        {
+          "window": 4,
+          "chosenP95": 2358.237333,
+          "worstGap": 48.166667,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 2358.237333
+        },
+        {
+          "window": 5,
+          "chosenP95": 6846.941,
+          "worstGap": 48.166667,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 6846.941
+        },
+        {
+          "window": 6,
+          "chosenP95": 2669.195667,
+          "worstGap": 48.166667,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 2669.195667
+        },
+        {
+          "window": 7,
+          "chosenP95": 3458.097,
+          "worstGap": 48.166667,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 3458.097
+        },
+        {
+          "window": 8,
+          "chosenP95": 4160.863667,
+          "worstGap": 48.166667,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 4160.863667
+        },
+        {
+          "window": 9,
+          "chosenP95": 1447.651333,
+          "worstGap": 48.166667,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 1447.651333
+        },
+        {
+          "window": 10,
+          "chosenP95": 5494.355667,
+          "worstGap": 48.166667,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 5494.355667
+        },
+        {
+          "window": 11,
+          "chosenP95": 2651.016333,
+          "worstGap": 48.166667,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 2651.016333
+        },
+        {
+          "window": 12,
+          "chosenP95": 1645.063333,
+          "worstGap": 48.166667,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 1645.063333
+        }
+      ]
+    },
+    {
+      "service": "chat",
+      "speed": 1,
+      "rate": 16,
+      "limit": 50,
+      "chunk": 1024,
+      "pass": 0,
+      "wins": 0,
+      "penalty": null,
+      "rows": [
+        {
+          "window": 2,
+          "chosenP95": 7247.8775,
+          "worstGap": 69.5,
+          "pass": false,
+          "oracleChunk": 512,
+          "oracleP95": 7258.3345
+        },
+        {
+          "window": 3,
+          "chosenP95": 9174.111,
+          "worstGap": 69.5,
+          "pass": false,
+          "oracleChunk": 256,
+          "oracleP95": 9172.384
+        },
+        {
+          "window": 4,
+          "chosenP95": 4194.3615,
+          "worstGap": 69.5,
+          "pass": false,
+          "oracleChunk": 512,
+          "oracleP95": 4205.8615
+        },
+        {
+          "window": 5,
+          "chosenP95": 10086.284,
+          "worstGap": 69.5,
+          "pass": false,
+          "oracleChunk": 512,
+          "oracleP95": 10187.8105
+        },
+        {
+          "window": 6,
+          "chosenP95": 5650.537,
+          "worstGap": 69.5,
+          "pass": false,
+          "oracleChunk": 512,
+          "oracleP95": 5660.7365
+        },
+        {
+          "window": 7,
+          "chosenP95": 7279.124,
+          "worstGap": 69.5,
+          "pass": false,
+          "oracleChunk": 512,
+          "oracleP95": 7349.771
+        },
+        {
+          "window": 8,
+          "chosenP95": 5942.1945,
+          "worstGap": 69.5,
+          "pass": false,
+          "oracleChunk": 512,
+          "oracleP95": 5951.1945
+        },
+        {
+          "window": 9,
+          "chosenP95": 2924.5055,
+          "worstGap": 69.5,
+          "pass": false,
+          "oracleChunk": 512,
+          "oracleP95": 2957.535
+        },
+        {
+          "window": 10,
+          "chosenP95": 7916.814,
+          "worstGap": 69.5,
+          "pass": false,
+          "oracleChunk": 512,
+          "oracleP95": 7941.314
+        },
+        {
+          "window": 11,
+          "chosenP95": 3953.588,
+          "worstGap": 69.5,
+          "pass": false,
+          "oracleChunk": 512,
+          "oracleP95": 3985.588
+        },
+        {
+          "window": 12,
+          "chosenP95": 2674.3665,
+          "worstGap": 69.5,
+          "pass": false,
+          "oracleChunk": 512,
+          "oracleP95": 2690.8665
+        }
+      ]
+    },
+    {
+      "service": "chat",
+      "speed": 4,
+      "rate": 32,
+      "limit": 50,
+      "chunk": 1024,
+      "pass": 11,
+      "wins": 11,
+      "penalty": 0,
+      "rows": [
+        {
+          "window": 2,
+          "chosenP95": 21726.193,
+          "worstGap": 37.5,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 21726.193
+        },
+        {
+          "window": 3,
+          "chosenP95": 20338.522,
+          "worstGap": 37.5,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 20338.522
+        },
+        {
+          "window": 4,
+          "chosenP95": 18899.58675,
+          "worstGap": 37.5,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 18899.58675
+        },
+        {
+          "window": 5,
+          "chosenP95": 16620.74175,
+          "worstGap": 37.5,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 16620.74175
+        },
+        {
+          "window": 6,
+          "chosenP95": 12606.6315,
+          "worstGap": 37.5,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 12606.6315
+        },
+        {
+          "window": 7,
+          "chosenP95": 13400.382,
+          "worstGap": 37.5,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 13400.382
+        },
+        {
+          "window": 8,
+          "chosenP95": 15009.576,
+          "worstGap": 37.5,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 15009.576
+        },
+        {
+          "window": 9,
+          "chosenP95": 16376.4425,
+          "worstGap": 37.5,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 16376.4425
+        },
+        {
+          "window": 10,
+          "chosenP95": 18317.83875,
+          "worstGap": 37.5,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 18317.83875
+        },
+        {
+          "window": 11,
+          "chosenP95": 18805.6715,
+          "worstGap": 37.5,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 18805.6715
+        },
+        {
+          "window": 12,
+          "chosenP95": 15929.8055,
+          "worstGap": 37.5,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 15929.8055
+        }
+      ]
+    },
+    {
+      "service": "chat",
+      "speed": 4,
+      "rate": 24,
+      "limit": 50,
+      "chunk": 1024,
+      "pass": 11,
+      "wins": 10,
+      "penalty": 0.954545,
+      "rows": [
+        {
+          "window": 2,
+          "chosenP95": 23206.932583,
+          "worstGap": 48.166667,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 23206.932583
+        },
+        {
+          "window": 3,
+          "chosenP95": 22055.542833,
+          "worstGap": 48.166667,
+          "pass": true,
+          "oracleChunk": 256,
+          "oracleP95": 22045.042833
+        },
+        {
+          "window": 4,
+          "chosenP95": 20045.920083,
+          "worstGap": 48.166667,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 20045.920083
+        },
+        {
+          "window": 5,
+          "chosenP95": 18341.2105,
+          "worstGap": 48.166667,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 18341.2105
+        },
+        {
+          "window": 6,
+          "chosenP95": 14317.0065,
+          "worstGap": 48.166667,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 14317.0065
+        },
+        {
+          "window": 7,
+          "chosenP95": 15413.97575,
+          "worstGap": 48.166667,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 15413.97575
+        },
+        {
+          "window": 8,
+          "chosenP95": 16164.54475,
+          "worstGap": 48.166667,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 16164.54475
+        },
+        {
+          "window": 9,
+          "chosenP95": 17476.994583,
+          "worstGap": 48.166667,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 17476.994583
+        },
+        {
+          "window": 10,
+          "chosenP95": 19810.349167,
+          "worstGap": 48.166667,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 19810.349167
+        },
+        {
+          "window": 11,
+          "chosenP95": 19946.0465,
+          "worstGap": 48.166667,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 19946.0465
+        },
+        {
+          "window": 12,
+          "chosenP95": 17081.0555,
+          "worstGap": 48.166667,
+          "pass": true,
+          "oracleChunk": 1024,
+          "oracleP95": 17081.0555
+        }
+      ]
+    },
+    {
+      "service": "chat",
+      "speed": 4,
+      "rate": 16,
+      "limit": 50,
+      "chunk": 1024,
+      "pass": 0,
+      "wins": 0,
+      "penalty": null,
+      "rows": [
+        {
+          "window": 2,
+          "chosenP95": 26187.41175,
+          "worstGap": 69.5,
+          "pass": false,
+          "oracleChunk": 512,
+          "oracleP95": 26225.91175
+        },
+        {
+          "window": 3,
+          "chosenP95": 25481.0845,
+          "worstGap": 69.5,
+          "pass": false,
+          "oracleChunk": 256,
+          "oracleP95": 25462.0845
+        },
+        {
+          "window": 4,
+          "chosenP95": 22396.08675,
+          "worstGap": 69.5,
+          "pass": false,
+          "oracleChunk": 512,
+          "oracleP95": 22382.58675
+        },
+        {
+          "window": 5,
+          "chosenP95": 21778.148,
+          "worstGap": 69.5,
+          "pass": false,
+          "oracleChunk": 512,
+          "oracleP95": 21806.648
+        },
+        {
+          "window": 6,
+          "chosenP95": 17753.3435,
+          "worstGap": 69.5,
+          "pass": false,
+          "oracleChunk": 512,
+          "oracleP95": 17806.7565
+        },
+        {
+          "window": 7,
+          "chosenP95": 19441.16325,
+          "worstGap": 69.5,
+          "pass": false,
+          "oracleChunk": 512,
+          "oracleP95": 19542.66325
+        },
+        {
+          "window": 8,
+          "chosenP95": 18464.48225,
+          "worstGap": 69.5,
+          "pass": false,
+          "oracleChunk": 512,
+          "oracleP95": 18484.16975
+        },
+        {
+          "window": 9,
+          "chosenP95": 19762.09875,
+          "worstGap": 69.5,
+          "pass": false,
+          "oracleChunk": 512,
+          "oracleP95": 19784.09875
+        },
+        {
+          "window": 10,
+          "chosenP95": 22832.87,
+          "worstGap": 69.5,
+          "pass": false,
+          "oracleChunk": 512,
+          "oracleP95": 22923.37
+        },
+        {
+          "window": 11,
+          "chosenP95": 22283.7965,
+          "worstGap": 69.5,
+          "pass": false,
+          "oracleChunk": 512,
+          "oracleP95": 22321.7965
+        },
+        {
+          "window": 12,
+          "chosenP95": 19385.34125,
+          "worstGap": 69.5,
+          "pass": false,
+          "oracleChunk": 512,
+          "oracleP95": 19415.34125
+        }
+      ]
+    }
+  ]
+}

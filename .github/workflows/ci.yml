@@ -1,0 +1,35 @@
+name: Replay checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - name: Test the engine, CSV parser, optimizer and CLI
+        run: node --test
+      - name: Reproduce both reports and the token timeline
+        run: |
+          node scripts/benchmark.mjs --check
+          node scripts/holdout.mjs --check
+          node scripts/figure.mjs --check
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Prepare Chromium
+        run: |
+          python -m pip install playwright==1.63.0
+          python -m playwright install --with-deps chromium
+      - name: Test interactions at three viewport widths
+        run: python tests/browser.py

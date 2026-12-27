@@ -1,0 +1,1075 @@
+{
+  "simulated": true,
+  "defaults": {
+    "policy": "chunked",
+    "slots": 8,
+    "chunk": 128,
+    "capacity": 16384,
+    "baseMs": 2,
+    "prefillRate": 32,
+    "decodeMs": 0.5
+  },
+  "thresholdMs": 50,
+  "chunks": {
+    "small": 128,
+    "large": 1024
+  },
+  "results": [
+    {
+      "key": "code-1",
+      "speed": 1,
+      "whole": {
+        "stalls": 68,
+        "ttft": 526.17975,
+        "gap": 460.9375,
+        "rate": 17.649205
+      },
+      "small": {
+        "stalls": 0,
+        "ttft": 1005.913,
+        "gap": 8.5,
+        "rate": 17.602883
+      },
+      "large": {
+        "stalls": 0,
+        "ttft": 561.02925,
+        "gap": 37.5,
+        "rate": 17.647959
+      }
+    },
+    {
+      "key": "code-1",
+      "speed": 4,
+      "whole": {
+        "stalls": 100,
+        "ttft": 2288.492,
+        "gap": 466.96875,
+        "rate": 65.38606
+      },
+      "small": {
+        "stalls": 0,
+        "ttft": 3909.22925,
+        "gap": 9,
+        "rate": 63.399674
+      },
+      "large": {
+        "stalls": 0,
+        "ttft": 2384.33575,
+        "gap": 37.5,
+        "rate": 65.354325
+      }
+    },
+    {
+      "key": "chat-1",
+      "speed": 1,
+      "whole": {
+        "stalls": 39,
+        "ttft": 2633.39725,
+        "gap": 174.03125,
+        "rate": 487.632369
+      },
+      "small": {
+        "stalls": 0,
+        "ttft": 2821.14725,
+        "gap": 9.5,
+        "rate": 486.757349
+      },
+      "large": {
+        "stalls": 0,
+        "ttft": 2606.109,
+        "gap": 37.5,
+        "rate": 488.090151
+      }
+    },
+    {
+      "key": "chat-1",
+      "speed": 4,
+      "whole": {
+        "stalls": 65,
+        "ttft": 10836.7115,
+        "gap": 176.03125,
+        "rate": 998.745185
+      },
+      "small": {
+        "stalls": 0,
+        "ttft": 11097.99275,
+        "gap": 9.5,
+        "rate": 991.602037
+      },
+      "large": {
+        "stalls": 0,
+        "ttft": 10733.99275,
+        "gap": 37.5,
+        "rate": 1005.343577
+      }
+    },
+    {
+      "key": "code-2",
+      "speed": 1,
+      "whole": {
+        "stalls": 45,
+        "ttft": 438.672,
+        "gap": 412.09375,
+        "rate": 40.262212
+      },
+      "small": {
+        "stalls": 0,
+        "ttft": 837.108,
+        "gap": 8.5,
+        "rate": 40.262212
+      },
+      "large": {
+        "stalls": 0,
+        "ttft": 477.3275,
+        "gap": 36,
+        "rate": 40.262212
+      }
+    },
+    {
+      "key": "code-2",
+      "speed": 4,
+      "whole": {
+        "stalls": 92,
+        "ttft": 3321.6965,
+        "gap": 466.9375,
+        "rate": 160.357019
+      },
+      "small": {
+        "stalls": 0,
+        "ttft": 5073.04025,
+        "gap": 8.5,
+        "rate": 159.904914
+      },
+      "large": {
+        "stalls": 0,
+        "ttft": 3326.6965,
+        "gap": 37.5,
+        "rate": 160.447747
+      }
+    },
+    {
+      "key": "code-3",
+      "speed": 1,
+      "whole": {
+        "stalls": 95,
+        "ttft": 2210.04325,
+        "gap": 382.1875,
+        "rate": 410.416243
+      },
+      "small": {
+        "stalls": 0,
+        "ttft": 5404.637,
+        "gap": 9.5,
+        "rate": 350.523503
+      },
+      "large": {
+        "stalls": 0,
+        "ttft": 2244.3165,
+        "gap": 37.5,
+        "rate": 415.565306
+      }
+    },
+    {
+      "key": "code-3",
+      "speed": 4,
+      "whole": {
+        "stalls": 97,
+        "ttft": 8811.629,
+        "gap": 435.375,
+        "rate": 411.675717
+      },
+      "small": {
+        "stalls": 0,
+        "ttft": 11980.9415,
+        "gap": 9.5,
+        "rate": 350.798486
+      },
+      "large": {
+        "stalls": 0,
+        "ttft": 8845.879,
+        "gap": 37.5,
+        "rate": 416.986204
+      }
+    },
+    {
+      "key": "code-4",
+      "speed": 1,
+      "whole": {
+        "stalls": 98,
+        "ttft": 3734.8915,
+        "gap": 431.8125,
+        "rate": 293.232282
+      },
+      "small": {
+        "stalls": 0,
+        "ttft": 5442.25975,
+        "gap": 8.5,
+        "rate": 232.431929
+      },
+      "large": {
+        "stalls": 0,
+        "ttft": 3712.8915,
+        "gap": 37.5,
+        "rate": 294.571473
+      }
+    },
+    {
+      "key": "code-4",
+      "speed": 4,
+      "whole": {
+        "stalls": 99,
+        "ttft": 7962.40025,
+        "gap": 431.8125,
+        "rate": 293.232282
+      },
+      "small": {
+        "stalls": 0,
+        "ttft": 11009.918,
+        "gap": 8.5,
+        "rate": 232.431929
+      },
+      "large": {
+        "stalls": 0,
+        "ttft": 7966.9315,
+        "gap": 37.5,
+        "rate": 294.571473
+      }
+    },
+    {
+      "key": "code-5",
+      "speed": 1,
+      "whole": {
+        "stalls": 79,
+        "ttft": 1605.1275,
+        "gap": 462.46875,
+        "rate": 116.278827
+      },
+      "small": {
+        "stalls": 0,
+        "ttft": 2979.218,
+        "gap": 9,
+        "rate": 111.349878
+      },
+      "large": {
+        "stalls": 0,
+        "ttft": 1616.6275,
+        "gap": 37.5,
+        "rate": 116.462397
+      }
+    },
+    {
+      "key": "code-5",
+      "speed": 4,
+      "whole": {
+        "stalls": 98,
+        "ttft": 3912.705,
+        "gap": 385.25,
+        "rate": 291.59838
+      },
+      "small": {
+        "stalls": 0,
+        "ttft": 5861.8195,
+        "gap": 9,
+        "rate": 253.011442
+      },
+      "large": {
+        "stalls": 0,
+        "ttft": 3902.58,
+        "gap": 37.5,
+        "rate": 293.046307
+      }
+    },
+    {
+      "key": "code-6",
+      "speed": 1,
+      "whole": {
+        "stalls": 78,
+        "ttft": 2896.9305,
+        "gap": 494.03125,
+        "rate": 159.905828
+      },
+      "small": {
+        "stalls": 0,
+        "ttft": 4539.83675,
+        "gap": 9,
+        "rate": 158.205034
+      },
+      "large": {
+        "stalls": 0,
+        "ttft": 3060.57425,
+        "gap": 37,
+        "rate": 160.225234
+      }
+    },
+    {
+      "key": "code-6",
+      "speed": 4,
+      "whole": {
+        "stalls": 87,
+        "ttft": 6408.82525,
+        "gap": 381.375,
+        "rate": 309.822483
+      },
+      "small": {
+        "stalls": 0,
+        "ttft": 10095.7275,
+        "gap": 9,
+        "rate": 266.198508
+      },
+      "large": {
+        "stalls": 0,
+        "ttft": 6522.4585,
+        "gap": 37.5,
+        "rate": 311.368737
+      }
+    },
+    {
+      "key": "code-7",
+      "speed": 1,
+      "whole": {
+        "stalls": 84,
+        "ttft": 650.33775,
+        "gap": 445.5625,
+        "rate": 29.942761
+      },
+      "small": {
+        "stalls": 0,
+        "ttft": 1543.37425,
+        "gap": 8,
+        "rate": 29.856874
+      },
+      "large": {
+        "stalls": 0,
+        "ttft": 721.3225,
+        "gap": 37.5,
+        "rate": 29.937728
+      }
+    },
+    {
+      "key": "code-7",
+      "speed": 4,
+      "whole": {
+        "stalls": 100,
+        "ttft": 5944.822,
+        "gap": 445.5625,
+        "rate": 116.983031
+      },
+      "small": {
+        "stalls": 0,
+        "ttft": 9379.7595,
+        "gap": 8.5,
+        "rate": 115.682923
+      },
+      "large": {
+        "stalls": 0,
+        "ttft": 5955.322,
+        "gap": 37.5,
+        "rate": 116.906247
+      }
+    },
+    {
+      "key": "code-8",
+      "speed": 1,
+      "whole": {
+        "stalls": 72,
+        "ttft": 558.579,
+        "gap": 328.3125,
+        "rate": 94.697568
+      },
+      "small": {
+        "stalls": 0,
+        "ttft": 1120.378,
+        "gap": 7.5,
+        "rate": 94.436463
+      },
+      "large": {
+        "stalls": 0,
+        "ttft": 592.079,
+        "gap": 37,
+        "rate": 94.697568
+      }
+    },
+    {
+      "key": "code-8",
+      "speed": 4,
+      "whole": {
+        "stalls": 98,
+        "ttft": 6427.853,
+        "gap": 426.6875,
+        "rate": 210.004919
+      },
+      "small": {
+        "stalls": 0,
+        "ttft": 9441.353,
+        "gap": 8,
+        "rate": 182.779746
+      },
+      "large": {
+        "stalls": 0,
+        "ttft": 6482.978,
+        "gap": 37.5,
+        "rate": 210.181223
+      }
+    },
+    {
+      "key": "code-9",
+      "speed": 1,
+      "whole": {
+        "stalls": 80,
+        "ttft": 1348.7315,
+        "gap": 426.8125,
+        "rate": 107.196349
+      },
+      "small": {
+        "stalls": 0,
+        "ttft": 2998.33,
+        "gap": 9,
+        "rate": 107.157259
+      },
+      "large": {
+        "stalls": 0,
+        "ttft": 1301.2315,
+        "gap": 37.5,
+        "rate": 107.207523
+      }
+    },
+    {
+      "key": "code-9",
+      "speed": 4,
+      "whole": {
+        "stalls": 94,
+        "ttft": 5903.40175,
+        "gap": 364.03125,
+        "rate": 262.286917
+      },
+      "small": {
+        "stalls": 0,
+        "ttft": 7940.8685,
+        "gap": 9,
+        "rate": 234.641729
+      },
+      "large": {
+        "stalls": 0,
+        "ttft": 5885.15175,
+        "gap": 37.5,
+        "rate": 264.546977
+      }
+    },
+    {
+      "key": "code-10",
+      "speed": 1,
+      "whole": {
+        "stalls": 88,
+        "ttft": 3627.03225,
+        "gap": 419.53125,
+        "rate": 291.141486
+      },
+      "small": {
+        "stalls": 0,
+        "ttft": 5670.1885,
+        "gap": 9.5,
+        "rate": 260.454955
+      },
+      "large": {
+        "stalls": 0,
+        "ttft": 3662.6885,
+        "gap": 37.5,
+        "rate": 291.582865
+      }
+    },
+    {
+      "key": "code-10",
+      "speed": 4,
+      "whole": {
+        "stalls": 104,
+        "ttft": 7516.5495,
+        "gap": 463.0625,
+        "rate": 363.315272
+      },
+      "small": {
+        "stalls": 0,
+        "ttft": 10219.20575,
+        "gap": 9.5,
+        "rate": 302.624651
+      },
+      "large": {
+        "stalls": 0,
+        "ttft": 7505.1745,
+        "gap": 37.5,
+        "rate": 364.577857
+      }
+    },
+    {
+      "key": "code-11",
+      "speed": 1,
+      "whole": {
+        "stalls": 75,
+        "ttft": 2698.93475,
+        "gap": 376.15625,
+        "rate": 33.907692
+      },
+      "small": {
+        "stalls": 0,
+        "ttft": 4322.23425,
+        "gap": 8.5,
+        "rate": 33.774518
+      },
+      "large": {
+        "stalls": 0,
+        "ttft": 2718.93475,
+        "gap": 37.5,
+        "rate": 33.903665
+      }
+    },
+    {
+      "key": "code-11",
+      "speed": 4,
+      "whole": {
+        "stalls": 103,
+        "ttft": 4808.8295,
+        "gap": 362.875,
+        "rate": 122.835425
+      },
+      "small": {
+        "stalls": 0,
+        "ttft": 6445.92325,
+        "gap": 9,
+        "rate": 115.765581
+      },
+      "large": {
+        "stalls": 0,
+        "ttft": 4804.3295,
+        "gap": 37.5,
+        "rate": 122.729817
+      }
+    },
+    {
+      "key": "code-12",
+      "speed": 1,
+      "whole": {
+        "stalls": 88,
+        "ttft": 3687.79225,
+        "gap": 457.53125,
+        "rate": 405.35271
+      },
+      "small": {
+        "stalls": 0,
+        "ttft": 5949.75725,
+        "gap": 9.5,
+        "rate": 342.583665
+      },
+      "large": {
+        "stalls": 0,
+        "ttft": 3637.5025,
+        "gap": 37.5,
+        "rate": 406.550081
+      }
+    },
+    {
+      "key": "code-12",
+      "speed": 4,
+      "whole": {
+        "stalls": 89,
+        "ttft": 9645.21325,
+        "gap": 457.53125,
+        "rate": 405.604201
+      },
+      "small": {
+        "stalls": 0,
+        "ttft": 12047.2445,
+        "gap": 9.5,
+        "rate": 342.583665
+      },
+      "large": {
+        "stalls": 0,
+        "ttft": 9645.71325,
+        "gap": 37.5,
+        "rate": 406.92967
+      }
+    },
+    {
+      "key": "chat-2",
+      "speed": 1,
+      "whole": {
+        "stalls": 61,
+        "ttft": 4145.61575,
+        "gap": 223.25,
+        "rate": 1020.18206
+      },
+      "small": {
+        "stalls": 0,
+        "ttft": 4335.15875,
+        "gap": 9.5,
+        "rate": 1015.891559
+      },
+      "large": {
+        "stalls": 0,
+        "ttft": 4012.61575,
+        "gap": 37.5,
+        "rate": 1024.388269
+      }
+    },
+    {
+      "key": "chat-2",
+      "speed": 4,
+      "whole": {
+        "stalls": 64,
+        "ttft": 21906.693,
+        "gap": 223.75,
+        "rate": 1105.732666
+      },
+      "small": {
+        "stalls": 0,
+        "ttft": 22004.193,
+        "gap": 9.5,
+        "rate": 1098.608342
+      },
+      "large": {
+        "stalls": 0,
+        "ttft": 21726.193,
+        "gap": 37.5,
+        "rate": 1112.380526
+      }
+    },
+    {
+      "key": "chat-3",
+      "speed": 1,
+      "whole": {
+        "stalls": 72,
+        "ttft": 4482.3395,
+        "gap": 209.75,
+        "rate": 1025.125953
+      },
+      "small": {
+        "stalls": 0,
+        "ttft": 4887.6535,
+        "gap": 9.5,
+        "rate": 1017.307584
+      },
+      "large": {
+        "stalls": 0,
+        "ttft": 4312.3395,
+        "gap": 37.5,
+        "rate": 1030.359164
+      }
+    },
+    {
+      "key": "chat-3",
+      "speed": 4,
+      "whole": {
+        "stalls": 77,
+        "ttft": 20587.522,
+        "gap": 209.75,
+        "rate": 1053.811895
+      },
+      "small": {
+        "stalls": 0,
+        "ttft": 20510.022,
+        "gap": 9.5,
+        "rate": 1044.981793
+      },
+      "large": {
+        "stalls": 0,
+        "ttft": 20338.522,
+        "gap": 37.5,
+        "rate": 1060.368078
+      }
+    },
+    {
+      "key": "chat-4",
+      "speed": 1,
+      "whole": {
+        "stalls": 57,
+        "ttft": 1752.09975,
+        "gap": 143.125,
+        "rate": 1086.808377
+      },
+      "small": {
+        "stalls": 0,
+        "ttft": 1820.20525,
+        "gap": 9.5,
+        "rate": 1086.137619
+      },
+      "large": {
+        "stalls": 0,
+        "ttft": 1669.00575,
+        "gap": 37.5,
+        "rate": 1091.226174
+      }
+    },
+    {
+      "key": "chat-4",
+      "speed": 4,
+      "whole": {
+        "stalls": 55,
+        "ttft": 19090.58675,
+        "gap": 199.25,
+        "rate": 1127.664072
+      },
+      "small": {
+        "stalls": 0,
+        "ttft": 19167.58675,
+        "gap": 9.5,
+        "rate": 1123.903166
+      },
+      "large": {
+        "stalls": 0,
+        "ttft": 18899.58675,
+        "gap": 37.5,
+        "rate": 1135.668911
+      }
+    },
+    {
+      "key": "chat-5",
+      "speed": 1,
+      "whole": {
+        "stalls": 78,
+        "ttft": 5407.816,
+        "gap": 328.625,
+        "rate": 957.278232
+      },
+      "small": {
+        "stalls": 0,
+        "ttft": 5962.34825,
+        "gap": 9.5,
+        "rate": 942.303416
+      },
+      "large": {
+        "stalls": 0,
+        "ttft": 5292.84825,
+        "gap": 37.5,
+        "rate": 964.561403
+      }
+    },
+    {
+      "key": "chat-5",
+      "speed": 4,
+      "whole": {
+        "stalls": 83,
+        "ttft": 16785.74175,
+        "gap": 328.625,
+        "rate": 973.910131
+      },
+      "small": {
+        "stalls": 0,
+        "ttft": 17276.023,
+        "gap": 9.5,
+        "rate": 957.152596
+      },
+      "large": {
+        "stalls": 0,
+        "ttft": 16620.74175,
+        "gap": 37.5,
+        "rate": 981.714686
+      }
+    },
+    {
+      "key": "chat-6",
+      "speed": 1,
+      "whole": {
+        "stalls": 85,
+        "ttft": 1378.33025,
+        "gap": 203.5,
+        "rate": 847.967033
+      },
+      "small": {
+        "stalls": 0,
+        "ttft": 1976.404,
+        "gap": 9.5,
+        "rate": 824.705258
+      },
+      "large": {
+        "stalls": 0,
+        "ttft": 1308.83025,
+        "gap": 37.5,
+        "rate": 853.529441
+      }
+    },
+    {
+      "key": "chat-6",
+      "speed": 4,
+      "whole": {
+        "stalls": 84,
+        "ttft": 12765.81225,
+        "gap": 293.28125,
+        "rate": 895.088735
+      },
+      "small": {
+        "stalls": 0,
+        "ttft": 13395.52925,
+        "gap": 9.5,
+        "rate": 866.315671
+      },
+      "large": {
+        "stalls": 0,
+        "ttft": 12606.6315,
+        "gap": 37.5,
+        "rate": 902.852245
+      }
+    },
+    {
+      "key": "chat-7",
+      "speed": 1,
+      "whole": {
+        "stalls": 89,
+        "ttft": 1898.1595,
+        "gap": 314.96875,
+        "rate": 841.873184
+      },
+      "small": {
+        "stalls": 0,
+        "ttft": 2398.749,
+        "gap": 9.5,
+        "rate": 820.722246
+      },
+      "large": {
+        "stalls": 0,
+        "ttft": 1774.1595,
+        "gap": 37.5,
+        "rate": 847.436834
+      }
+    },
+    {
+      "key": "chat-7",
+      "speed": 4,
+      "whole": {
+        "stalls": 95,
+        "ttft": 13547.882,
+        "gap": 337.5,
+        "rate": 864.490933
+      },
+      "small": {
+        "stalls": 0,
+        "ttft": 14361.5935,
+        "gap": 9.5,
+        "rate": 834.675742
+      },
+      "large": {
+        "stalls": 0,
+        "ttft": 13400.382,
+        "gap": 37.5,
+        "rate": 871.771618
+      }
+    },
+    {
+      "key": "chat-8",
+      "speed": 1,
+      "whole": {
+        "stalls": 81,
+        "ttft": 3523.97825,
+        "gap": 137.375,
+        "rate": 1042.534552
+      },
+      "small": {
+        "stalls": 0,
+        "ttft": 3572.97825,
+        "gap": 9.5,
+        "rate": 1040.552127
+      },
+      "large": {
+        "stalls": 0,
+        "ttft": 3415.47825,
+        "gap": 37.5,
+        "rate": 1052.07925
+      }
+    },
+    {
+      "key": "chat-8",
+      "speed": 4,
+      "whole": {
+        "stalls": 81,
+        "ttft": 15194.48225,
+        "gap": 138.375,
+        "rate": 1062.585785
+      },
+      "small": {
+        "stalls": 0,
+        "ttft": 15267.66975,
+        "gap": 9.5,
+        "rate": 1058.377585
+      },
+      "large": {
+        "stalls": 0,
+        "ttft": 15009.576,
+        "gap": 37.5,
+        "rate": 1072.603015
+      }
+    },
+    {
+      "key": "chat-9",
+      "speed": 1,
+      "whole": {
+        "stalls": 53,
+        "ttft": 1076.91825,
+        "gap": 130.78125,
+        "rate": 989.006433
+      },
+      "small": {
+        "stalls": 0,
+        "ttft": 1164.04325,
+        "gap": 9.5,
+        "rate": 987.835
+      },
+      "large": {
+        "stalls": 0,
+        "ttft": 1051.04325,
+        "gap": 37.5,
+        "rate": 993.371959
+      }
+    },
+    {
+      "key": "chat-9",
+      "speed": 4,
+      "whole": {
+        "stalls": 55,
+        "ttft": 16558.9425,
+        "gap": 131.65625,
+        "rate": 1115.450241
+      },
+      "small": {
+        "stalls": 0,
+        "ttft": 16661.4425,
+        "gap": 9.5,
+        "rate": 1111.253717
+      },
+      "large": {
+        "stalls": 0,
+        "ttft": 16376.4425,
+        "gap": 37.5,
+        "rate": 1124.028204
+      }
+    },
+    {
+      "key": "chat-10",
+      "speed": 1,
+      "whole": {
+        "stalls": 76,
+        "ttft": 4547.1265,
+        "gap": 229.25,
+        "rate": 1007.856876
+      },
+      "small": {
+        "stalls": 0,
+        "ttft": 4847.71925,
+        "gap": 9.5,
+        "rate": 998.941456
+      },
+      "large": {
+        "stalls": 0,
+        "ttft": 4417.1265,
+        "gap": 37.5,
+        "rate": 1011.895141
+      }
+    },
+    {
+      "key": "chat-10",
+      "speed": 4,
+      "whole": {
+        "stalls": 83,
+        "ttft": 18466.83875,
+        "gap": 229.25,
+        "rate": 1055.654119
+      },
+      "small": {
+        "stalls": 0,
+        "ttft": 18831.83875,
+        "gap": 9.5,
+        "rate": 1044.697189
+      },
+      "large": {
+        "stalls": 0,
+        "ttft": 18317.83875,
+        "gap": 37.5,
+        "rate": 1062.761966
+      }
+    },
+    {
+      "key": "chat-11",
+      "speed": 1,
+      "whole": {
+        "stalls": 51,
+        "ttft": 2109.558,
+        "gap": 133.84375,
+        "rate": 999.256878
+      },
+      "small": {
+        "stalls": 0,
+        "ttft": 2143.058,
+        "gap": 9.5,
+        "rate": 997.822409
+      },
+      "large": {
+        "stalls": 0,
+        "ttft": 2003.058,
+        "gap": 37.5,
+        "rate": 1002.829707
+      }
+    },
+    {
+      "key": "chat-11",
+      "speed": 4,
+      "whole": {
+        "stalls": 59,
+        "ttft": 18987.1715,
+        "gap": 99.78125,
+        "rate": 1135.177055
+      },
+      "small": {
+        "stalls": 0,
+        "ttft": 19015.616,
+        "gap": 9.5,
+        "rate": 1132.844323
+      },
+      "large": {
+        "stalls": 0,
+        "ttft": 18805.6715,
+        "gap": 37.5,
+        "rate": 1143.131666
+      }
+    },
+    {
+      "key": "chat-12",
+      "speed": 1,
+      "whole": {
+        "stalls": 54,
+        "ttft": 1341.442,
+        "gap": 119.78125,
+        "rate": 706.467527
+      },
+      "small": {
+        "stalls": 0,
+        "ttft": 1423.09775,
+        "gap": 9.5,
+        "rate": 706.262064
+      },
+      "large": {
+        "stalls": 0,
+        "ttft": 1246.39175,
+        "gap": 37.5,
+        "rate": 706.438168
+      }
+    },
+    {
+      "key": "chat-12",
+      "speed": 4,
+      "whole": {
+        "stalls": 75,
+        "ttft": 16127.3055,
+        "gap": 120.9375,
+        "rate": 1153.657564
+      },
+      "small": {
+        "stalls": 0,
+        "ttft": 16139.8055,
+        "gap": 9.5,
+        "rate": 1152.953345
+      },
+      "large": {
+        "stalls": 0,
+        "ttft": 15929.8055,
+        "gap": 37.5,
+        "rate": 1161.461136
+      }
+    }
+  ]
+}
