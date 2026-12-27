@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1c1935">
+<meta name="description" content="Replay public Azure token traces. See how prefill scheduling changes first-token latency and pauses in streamed LLM responses.">
+<title>DecodeLane · LLM serving simulator</title>
+<link rel="icon" href="symbol.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.mjs"></script>
+</head>
+<body>
+<a href="#results" class="skip">Skip to results</a>
+<header><div class="line">
+  <a href="./" class="brand"><img src="symbol.svg" width="36" height="36" alt="">DecodeLane</a>
+  <span class="headerlabel">LLM serving simulator</span>
+  <nav><button id="about">How it works</button><a href="https://github.com/mekala27-45/decodelane">GitHub ↗</a></nav>
+</div></header>
+<main>
+<form id="controls" aria-label="Replay settings">
+<div class="row"><h2>Workload</h2><button type="reset" class="sub" id="restore">Reset</button></div>
+<div class="toggle">
+  <label><input type="radio" name="trace" value="code" checked><span>Code</span></label>
+  <label><input type="radio" name="trace" value="chat"><span>Chat</span></label>
+  <label><input type="radio" name="trace" value="custom"><span>My CSV</span></label>
+</div>
+<div id="upload" hidden>
+  <label for="file">Request trace</label><input id="file" type="file" accept=".csv,text/csv">
+  <p class="hint">Processed in this tab. <a href="data/code.csv" download>Example CSV ↓</a></p>
+</div>
+<p class="hint" id="info">Azure trace · 128 requests</p>
+<label class="field" for="speed">Arrival speed</label>
+<select id="speed"><option value="1">1× · Original timing</option><option value="2">2× · Twice as fast</option><option value="4">4× · Burst</option><option value="8">8× · Heavy burst</option></select>
+<div class="rule"></div>
+<h2>Server</h2>
+<div class="row field"><label for="chunk">Chunk size</label><output id="chunkValue" for="chunk"></output></div>
+<input type="range" id="chunk" min="0" max="5" value="1" step="1">
+<div class="range"><span>64</span><span>2,048 tokens</span></div>
+<div class="fields">
+  <label>Slots<select id="slots"><option>1</option><option>2</option><option>4</option><option selected>8</option><option>16</option><option>32</option></select></label>
+  <label>KV tokens<select id="capacity"><option value="8192">8,192</option><option value="16384" selected>16,384</option><option value="32768">32,768</option><option value="65536">65,536</option><option value="131072">131,072</option></select></label>
+</div>
+<div class="row field"><label for="limit">Pause limit</label><output id="limitValue" for="limit"></output></div>
+<input type="range" id="limit" min="5" max="200" step="5" value="50">
+<div class="range"><span>5 ms</span><span>200 ms</span></div>
+<details id="costs"><summary>Timing assumptions</summary>
+  <label>Step overhead (ms)<input id="baseMs" type="number" step="any" min="0.01" max="1000" value="2" required></label>
+  <label>Prompt tokens per ms<input id="prefillRate" type="number" step="any" min="0.1" max="10000" value="32" required></label>
+  <label>Decode cost per stream (ms)<input id="decodeMs" type="number" step="any" min="0" max="1000" value="0.5" required></label>
+</details>
+<p class="disclaimer">Timing is simulated. No model calls or GPU measurements.</p>
+</form>
+<div class="workspace" id="results" tabindex="-1">
+<div class="headline"><div><div class="eyebrow">Streaming performance</div><h1>Where do replies stall?</h1></div>
+<button id="export" class="outline" disabled>Export CSV <span>↓</span></button></div>
+<p id="state" role="status">Preparing the replay…</p>
+<noscript>Enable JavaScript to run this simulator or use the command line version.</noscript>
+<div id="ready" hidden>
+<div id="score" class="scores"></div>
+<article class="scope">
+  <div class="row">
+    <h2>Token timeline</h2>
+    <label class="picker">Request<select id="job"></select></label>
+  </div>
+  <div id="context"></div>
+  <div id="lanes"></div>
+  <div id="story"></div>
+</article>
+<section class="board">
+  <div class="row"><h2>Choose a chunk size</h2><button id="apply" class="action"></button></div>
+  <p id="guide"></p>
+  <div id="options"></div>
+  <div class="bound"><strong>What if prompt processing slows down?</strong><p id="bound"></p></div>
+</section>
+<section class="report">
+  <div class="row"><h2>Request log</h2><span id="requestcount"></span></div>
+  <div class="tools">
+    <input type="search" id="query" aria-label="Find a request" placeholder="Find a request ID">
+    <select id="sort" aria-label="Order requests"><option value="gap">Longest whole-prompt pause</option><option value="diff">Biggest first-token delay</option><option value="arrival">Arrival order</option></select>
+  </div>
+  <p class="hint">Select a request to open its timeline. All times below are milliseconds.</p>
+  <div class="scroll"><table><thead>
+    <tr><th rowspan="2" scope="col">Request</th><th rowspan="2" scope="col">Prompt</th><th rowspan="2" scope="col">Output</th><th colspan="2" scope="colgroup">First token</th><th colspan="2" scope="colgroup">Longest pause</th></tr>
+    <tr><th scope="col">Whole</th><th scope="col">Chunked</th><th scope="col">Whole</th><th scope="col">Chunked</th></tr>
+  </thead><tbody id="body"></tbody></table></div>
+  <div class="row pager"><button id="prev" class="outline">← Back</button><span id="pagenum"></span><button id="next" class="outline">Next →</button></div>
+</section>
+</div>
+</div>
+</main>
+<footer><span>Built by <a href="https://github.com/mekala27-45">Ajay Mekala</a></span>
+<span>Samples from <a href="https://github.com/Azure/AzurePublicDataset/blob/master/AzureLLMInferenceDataset2023.md">Azure Public Dataset</a> · Patel et al., Splitwise (ISCA 2024) · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Times rebased, IDs added</span></footer>
+<dialog id="method" aria-labelledby="title">
+  <div class="row"><h2 id="title">How the replay works</h2><form method="dialog"><button class="outline">Close</button></form></div>
+  <p>Start with the same arrival times, prompt sizes and output lengths. Change only how the server schedules work. The sample traces contain no prompts.</p>
+  <h3>Whole prompt</h3><p>When the next prompt fits, it gets one step to itself. Existing streams wait. Otherwise each active stream generates one token.</p>
+  <h3>Chunked prefill</h3><p>Each existing stream gets one token per step. Prompt processing shares the same step up to the selected budget. The last prompt chunk produces the first token.</p>
+  <h3>Where time goes</h3><p>A step takes the base cost plus prompt tokens divided by the prompt rate, plus the number of decoding streams times the decode cost. Requests wait in arrival order for a slot and enough key-value cache space. The simulator reserves the known prompt and answer length rounded up to 16 tokens.</p>
+  <h3>What the numbers mean</h3><p>First-token time includes queueing. Pauses measure consecutive output tokens in one reply. A stalled reply is counted once if any pause exceeds the limit. A one-token reply has no pauses. The 95th percentile uses the nearest rank.</p>
+  <p>These timings illustrate scheduling effects. Calibrate costs against your own workload before using them to plan capacity. <a href="https://github.com/mekala27-45/decodelane#method">Read the method ↗</a></p>
+</dialog>
+</body>
+</html>
