@@ -24,6 +24,7 @@ jobs:
           node scripts/benchmark.mjs --check
           node scripts/holdout.mjs --check
           node scripts/figure.mjs --check
+          node scripts/calibration-example.mjs --check
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'

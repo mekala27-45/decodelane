@@ -7,8 +7,8 @@
 <meta name="description" content="Replay public Azure token traces. See how prefill scheduling changes first-token latency and pauses in streamed LLM responses.">
 <title>DecodeLane · LLM serving simulator</title>
 <link rel="icon" href="symbol.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
-<script type="module" src="app.mjs"></script>
+<link rel="stylesheet" href="style.css?v=2">
+<script type="module" src="app.mjs?v=2"></script>
 </head>
 <body>
 <a href="#results" class="skip">Skip to results</a>
@@ -49,6 +49,10 @@
   <label>Prompt tokens per ms<input id="prefillRate" type="number" step="any" min="0.1" max="10000" value="32" required></label>
   <label>Decode cost per stream (ms)<input id="decodeMs" type="number" step="any" min="0" max="1000" value="0.5" required></label>
 </details>
+<div class="calibrate">
+  <button type="button" id="fit" class="outline">Calibrate from steps</button>
+  <p id="fitStatus" role="status"></p>
+</div>
 <p class="disclaimer">Timing is simulated. No model calls or GPU measurements.</p>
 </form>
 <div class="workspace" id="results" tabindex="-1">
@@ -99,6 +103,31 @@
   <h3>Where time goes</h3><p>A step takes the base cost plus prompt tokens divided by the prompt rate, plus the number of decoding streams times the decode cost. Requests wait in arrival order for a slot and enough key-value cache space. The simulator reserves the known prompt and answer length rounded up to 16 tokens.</p>
   <h3>What the numbers mean</h3><p>First-token time includes queueing. Pauses measure consecutive output tokens in one reply. A stalled reply is counted once if any pause exceeds the limit. A one-token reply has no pauses. The 95th percentile uses the nearest rank.</p>
   <p>These timings illustrate scheduling effects. Calibrate costs against your own workload before using them to plan capacity. <a href="https://github.com/mekala27-45/decodelane#method">Read the method ↗</a></p>
+</dialog>
+<dialog id="calibration" aria-labelledby="calTitle">
+  <div class="row">
+    <h2 id="calTitle">Fit step timings</h2>
+    <form method="dialog"><button class="outline">Close</button></form>
+  </div>
+  <p>Use measured server steps to estimate overhead, prompt rate and decoding cost. Fit the first 80% in file order and check the remaining steps.</p>
+  <div class="fitInput">
+    <label for="steps">Step CSV · stays in this tab</label>
+    <input type="file" accept=".csv,text/csv" id="steps">
+    <code>prefill,decode,duration_ms</code>
+    <p class="hint">One step per row. Use prompt tokens, decoding stream count and elapsed milliseconds. Include a mix of steps, in time order.</p>
+    <div class="row">
+      <button id="sample" class="sub">Try synthetic example</button>
+      <a href="data/steps.csv" download>Download example</a>
+    </div>
+  </div>
+  <p id="fitMessage" role="status">Select a file or try the example.</p>
+  <div id="fitResults" hidden>
+    <div id="estimates"></div>
+    <h3>On the later steps</h3>
+    <p id="fitError"></p>
+    <p id="fitNote"></p>
+    <button id="accept" class="action">Apply fitted costs</button>
+  </div>
 </dialog>
 </body>
 </html>
