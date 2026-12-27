@@ -1,5 +1,6 @@
 import {atSpeed,comparisonCSV,parseTrace,maxBytes,stallCount} from './trace.mjs';
 import {budgets,bestBudget,gapBound} from './study.mjs';
+import {setupCalibration} from './fit.mjs';
 
 const $ = id=>document.getElementById(id);
 const val = id=>Number($(id).value);
@@ -191,8 +192,9 @@ function renderRows(){
 $('about').onclick=()=>$('method').showModal();
 $('controls').onsubmit=e=>e.preventDefault();
 // Native reset restores form values after the event listeners have returned.
-$('controls').onreset=()=>{ job=null; $('query').value=''; $('sort').value='gap'; setTimeout(run,0); };
+$('controls').onreset=()=>{ job=null; $('query').value=''; $('sort').value='gap'; $('fitStatus').textContent=''; setTimeout(run,0); };
 $('controls').oninput=e=>{
+  if(e.target.closest('#costs')) $('fitStatus').textContent='';
   if(e.target.id==='limit'){
     controlLabels(); if(!$('ready').hidden && !$('ready').inert) updateSummary();
   } else if(e.target.id!=='file') run();
@@ -209,4 +211,5 @@ $('export').onclick=()=>{
   link.download='decodelane-'+workload+'-'+budgets[val('chunk')]+'.csv';
   link.click(); setTimeout(()=>URL.revokeObjectURL(link.href),1000);
 };
+setupCalibration(run);
 run();
