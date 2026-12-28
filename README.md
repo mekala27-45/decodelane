@@ -2,7 +2,7 @@
 
 **Why did a nine-token answer freeze after its first token?** Replay a stream of LLM requests, see which prompts occupied the server, then try a different scheduling policy. Runs in a browser or from the command line. No model key or GPU required.
 
-[Open the simulator](https://mekala27-45.github.io/decodelane/) · [Replay results](benchmark.json) · [Holdout study](holdout.json) · [Tests](https://github.com/mekala27-45/decodelane/actions/workflows/ci.yml)
+[Open the simulator](https://mekala27-45.github.io/decodelane/) · [KV Pressure Lab demo](https://mekala27-45.github.io/decodelane/pressure.html) · [Replay results](benchmark.json) · [Holdout study](holdout.json) · [Tests](https://github.com/mekala27-45/decodelane/actions/workflows/ci.yml)
 
 ![Two timelines of request C00101. Processing seven whole prompts delays the second token by 460.94 ms. A 128-token budget reduces the modeled gap to 6.5 ms.](docs/figure.svg)
 
@@ -122,3 +122,47 @@ The browser suite exercises three viewport widths, local CSV validation, worker 
 [Azure Public Dataset](https://github.com/Azure/AzurePublicDataset/blob/77ed9f007086c68a9780a2091a1259523fef508d/AzureLLMInferenceDataset2023.md), distributed under [CC BY 4.0](https://github.com/Azure/AzurePublicDataset/blob/77ed9f007086c68a9780a2091a1259523fef508d/LICENSE). For a file with N records, the 12 windows start at zero-based offsets `floor(k × (N − 128) / 11)` for k from 0 to 11. Each window retains token counts, rebases time in 100 ns ticks, converts to milliseconds and adds a service prefix and one-based source row ID. No conversation contents are included.
 
 Pratyush Patel, Esha Choukse, Chaojie Zhang, Aashaka Shah, Íñigo Goiri, Saeed Maleki and Ricardo Bianchini. [Splitwise: Efficient generative LLM inference using phase splitting](https://www.microsoft.com/en-us/research/publication/splitwise-efficient-generative-llm-inference-using-phase-splitting/), ISCA 2024.
+
+## KV Pressure Lab (standalone growth simulator)
+
+A separate, zero-dependency simulator (`docs/pressure-engine.mjs`, `pressure-cli.mjs`, and `docs/pressure.html`) models token-by-token KV-cache growth and preemption under **FIFO** (whole `prompt + output` reservation), dynamic **recompute**, and dynamic **host swap**. All presets and timings are synthetic simulation assumptions, not hardware measurements.
+
+### Burst preset tradeoff example
+
+With the **Burst** preset defaults (`capacity = 18`, `slots = 4`), dynamic recompute reduces p95 time to first token from **26.40625 ms** (FIFO) to **22.125 ms**, while increasing the worst token gap from **3 ms** (FIFO) to **10.5 ms**. Fixed integer arrival steps are shared across policies, whereas simulated millisecond durations vary by policy.
+
+```sh
+node pressure-cli.mjs --preset burst --json
+```
+
+Limits: up to `1,000` requests, `250,000` total output tokens, `100,000` steps, `200,000` cumulative timeline cells, and `256 KiB` CSV input (`id,arrival_step,prompt,output` with 1-based integer `arrival_step`). No hardware measurements are claimed.
+
+### Exact timing and emission rules
+
+- **Prompt-only prefill** allocates `prompt` KV tokens and emits **0** output tokens.
+- **Decode** appends `+1` KV token and emits **1** output token (including the final token); KV is released at the end of the step emitting the final token.
+- **Restore** recovers evicted KV tokens and emits **0** output tokens. No request may be evicted and restored on the same step.
+- **Step duration (ms):** `baseMs + (prefillTokens + recomputedTokens) / prefillRate + decodeCount * decodeMs + swapOutTokens / swapOutRate + swapInTokens / swapInRate`.
+- **Swap breakeven:** host swap is strictly cheaper per evicted KV token than recompute when `1 / swapOutRate + 1 / swapInRate < 1 / prefillRate` (symmetric breakeven: `2 * prefillRate`).
+
+### Hand-case walkthrough (`capacity = 9`, `slots = 8`)
+
+Workload: `A` arrives step 1 (`prompt = 5, output = 3`) and `B` arrives step 2 (`prompt = 3, output = 2`).
+
+1. **S1:** `A` prefills 5 KV (`emitted = 0`).
+2. **S2:** `A` decodes to 6 KV (`emitted = 1`); `B` prefills 3 KV (`emitted = 0`). Live KV peaks at **9**.
+3. **S3:** Growing both requires `7 + 4 = 11 > 9`. Newest active **`B`** is evicted holding **3 KV** (`0` emitted). `A` decodes to 7 KV (`emitted = 2`).
+4. **S4:** `A` decodes to 8 KV (`emitted = 3`), completes, and releases 8 KV.
+5. **S5:** `B` restores 3 KV (`recomputed = 3` or `swap_in = 3`, `emitted = 0`).
+6. **S6–S7:** `B` decodes to 4 KV (`emitted = 1`), then 5 KV (`emitted = 2`), and completes.
+
+The **Control** preset uses `capacity = 13` (exact FIFO reservation `8 + 5`) and produces zero evictions across all three policies.
+
+### Run the pressure CLI
+
+```sh
+node pressure-cli.mjs
+node pressure-cli.mjs --preset control --json
+node pressure-cli.mjs --preset burst --prefill-rate 8 --swap-out-rate 64 --swap-in-rate 64
+node pressure-cli.mjs --help
+```
