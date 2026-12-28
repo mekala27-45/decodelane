@@ -110,6 +110,145 @@ def check(browser, url, width):
     print(f"{width}px passed default, sweep, budget, search, CSV export, local import and reset")
 
 
+def check_pressure(browser, url, width):
+    page = browser.new_page(viewport={"width": width, "height": 960})
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.on("response", lambda r: errors.append(str(r.status)) if r.status >= 400 else None)
+    page.on("request", lambda r: errors.append("External request") if not r.url.startswith(url) else None)
+    page.goto(url + "pressure.html")
+    loc = page.locator
+    expect(loc("#labContent")).to_be_visible()
+    expect(loc("#statusMsg")).to_contain_text("Hand case (pressure)")
+    expect(loc("#policyChart")).to_be_visible()
+    expect(loc("#policyChart .chart-row")).to_have_count(6)
+    expect(loc("#compareBody tr")).to_have_count(3)
+    expect(loc("#ledgerBody tr")).to_have_count(2)
+    expect(loc("#csvUploadWrap")).to_be_hidden()
+    expect(loc("#windowControls")).to_be_hidden()
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    if os.getenv("CAPTURE"):
+        page.screenshot(path=f"../pressure-{width}.png", full_page=True)
+
+    # Click a step button, verify aria-pressed and focus retention, then arrow-navigate
+    step2_btn = loc("button.step-btn", has_text="S2")
+    step2_btn.click()
+    expect(loc("button.step-btn", has_text="S2")).to_have_attribute("aria-pressed", "true")
+    expect(loc("button.step-btn", has_text="S2")).to_be_focused()
+    page.keyboard.press("ArrowRight")
+    expect(loc("#inspectorTitle")).to_contain_text("Step 3")
+    expect(loc("button.step-btn", has_text="S3")).to_have_attribute("aria-pressed", "true")
+    expect(loc("button.step-btn", has_text="S3")).to_be_focused()
+    page.keyboard.press("Home")
+    expect(loc("#inspectorTitle")).to_contain_text("Step 1")
+
+    # Burst preset visualization and tradeoff check
+    loc("label.pill", has_text="Burst").click()
+    expect(page.get_by_role("radio", name="Burst", exact=True)).to_be_checked()
+    expect(loc("#operatorTakeaway")).to_contain_text("26.40625")
+    expect(loc("#operatorTakeaway")).to_contain_text("22.125")
+    expect(loc("#operatorTakeaway")).to_contain_text("10.5")
+    expect(loc("#policyChart")).to_contain_text("26.40625 ms")
+    expect(loc("#policyChart")).to_contain_text("22.125 ms")
+    expect(loc("#policyChart")).to_contain_text("10.5 ms")
+    track_widths = page.evaluate(
+        """() => Array.from(document.querySelectorAll('#policyChart .chart-group')).map(
+            g => Array.from(g.querySelectorAll('.chart-track')).map(t => t.getBoundingClientRect().width)
+        )"""
+    )
+    assert len(track_widths) == 2 and all(len(w) == 3 and max(w) - min(w) <= 0.5 for w in track_widths), track_widths
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    if os.getenv("CAPTURE"):
+        page.screenshot(path=f"../pressure-burst-{width}.png", full_page=True)
+
+    # Switch to Control preset by clicking visible label (no force)
+    loc("label.pill", has_text="Control (13)").click()
+    expect(page.get_by_role("radio", name="Control (13)", exact=True)).to_be_checked()
+    expect(loc("#capacityInput")).to_have_value("13")
+    expect(loc("#operatorTakeaway")).to_contain_text("0 evictions")
+
+    # Switch policies
+    loc("label.tab-pill", has_text="Swap").click()
+    expect(page.get_by_role("radio", name="Swap", exact=True)).to_be_checked()
+    loc("label.tab-pill", has_text="FIFO").click()
+    expect(page.get_by_role("radio", name="FIFO", exact=True)).to_be_checked()
+
+    # Switch to invalid capacity edge case
+    loc("#capacityInput").fill("4")
+    loc("#capacityInput").press("Tab")
+    expect(loc("#statusMsg.error")).to_be_visible()
+    expect(loc("#exportCsvBtn")).to_be_disabled()
+
+    # Custom CSV with >24 steps (30 steps) and paging regression check
+    loc("label.pill", has_text="My CSV").click()
+    expect(loc("#csvUploadWrap")).to_be_visible()
+    expect(loc("#exportCsvBtn")).to_be_disabled()
+
+    # Malformed upload shows error and clears stale trace
+    loc("#csvFile").set_input_files({
+        "name": "bad.csv",
+        "mimeType": "text/csv",
+        "buffer": b"id,arrival_step,prompt,output\n1,2,3\n",
+    })
+    expect(loc("#statusMsg.error")).to_be_visible()
+    expect(loc("#labContent")).to_be_hidden()
+    expect(loc("#exportCsvBtn")).to_be_disabled()
+
+    # Upload valid >24-step trace
+    loc("#capacityInput").fill("40")
+    loc("#capacityInput").press("Tab")
+    loc("#csvFile").set_input_files({
+        "name": "long.csv",
+        "mimeType": "text/csv",
+        "buffer": b"id,arrival_step,prompt,output\nR1,1,2,29\n",
+    })
+    expect(loc("#labContent")).to_be_visible()
+    expect(loc("#windowControls")).to_be_visible()
+    expect(loc("#windowLabel")).to_contain_text("Showing steps 1–24 of 30")
+    loc("#winNextBtn").click()
+    expect(loc("#windowLabel")).to_contain_text("Showing steps 7–30 of 30")
+    expect(loc("#winNextBtn")).to_be_disabled()
+    loc("#winPrevBtn").click()
+    expect(loc("#windowLabel")).to_contain_text("Showing steps 1–24 of 30")
+    loc("#laneScroll").focus()
+    page.keyboard.press("End")
+    expect(loc("#inspectorTitle")).to_contain_text("Step 30")
+    expect(loc("#windowLabel")).to_contain_text("Showing steps 7–30 of 30")
+    page.keyboard.press("Home")
+    expect(loc("#inspectorTitle")).to_contain_text("Step 1")
+    expect(loc("#windowLabel")).to_contain_text("Showing steps 1–24 of 30")
+
+    # Malformed upload after valid custom CSV must clear stale trace
+    loc("#csvFile").set_input_files({
+        "name": "malformed.csv",
+        "mimeType": "text/csv",
+        "buffer": b"wrong,header\nA,1\n",
+    })
+    expect(loc("#statusMsg.error")).to_be_visible()
+    expect(loc("#labContent")).to_be_hidden()
+    expect(loc("#exportCsvBtn")).to_be_disabled()
+
+    # Reset restores hand preset
+    loc("#resetBtn").click()
+    expect(loc("#capacityInput")).to_have_value("9")
+    expect(loc("#labContent")).to_be_visible()
+    expect(loc("#csvUploadWrap")).to_be_hidden()
+
+    # Export CSV download check
+    with page.expect_download() as event:
+        loc("#exportCsvBtn").click()
+    with event.value.path().open(encoding="utf-8", newline="") as f:
+        records = list(csv.DictReader(f))
+    assert len(records) == 2 and records[0]["id"] == "A"
+
+    # Return link works
+    loc(".back-link").click()
+    expect(loc("#ready")).to_be_visible()
+    assert not errors, errors
+    page.close()
+    print(f"{width}px passed pressure lab hand case, burst chart, step focus/keyboard, control preset, >24-step paging, malformed import, policy switch, reset, CSV export and return link")
+
+
 if __name__ == "__main__":
     docs = Path(__file__).resolve().parents[1] / "docs"
     with ThreadingHTTPServer(("127.0.0.1", 0), partial(Static, directory=docs)) as server:
@@ -120,6 +259,7 @@ if __name__ == "__main__":
                 browser = pw.chromium.launch()
                 for w in (1440, 390, 768):
                     check(browser, f"http://127.0.0.1:{server.server_port}/", w)
+                    check_pressure(browser, f"http://127.0.0.1:{server.server_port}/", w)
                 browser.close()
         finally:
             server.shutdown()

@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0f172a">
+<meta name="description" content="Interactive KV-cache growth and preemption simulator comparing FIFO whole reservation, dynamic recompute, and host swap.">
+<title>DecodeLane · KV Pressure Lab</title>
+<link rel="icon" href="symbol.svg" type="image/svg+xml">
+<link rel="stylesheet" href="pressure.css">
+<script type="module" src="pressure.mjs"></script>
+</head>
+<body>
+<a href="#workspace" class="skip-link">Skip to KV timeline</a>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-group">
+      <a href="./" class="back-link" aria-label="Back to DecodeLane prefill simulator">← Prefill simulator</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <h1 class="page-title">KV Pressure Lab</h1>
+    </div>
+    <span class="sim-badge">Simulated · not hardware measured</span>
+  </div>
+</header>
+
+<section id="controls" class="command-strip" aria-label="Simulation controls">
+  <form id="pressureForm" class="command-grid" novalidate>
+    <div class="control-block preset-block">
+      <span class="block-label" id="presetLabel">Preset workload</span>
+      <div class="preset-row" role="radiogroup" aria-labelledby="presetLabel">
+        <label class="pill"><input type="radio" name="preset" value="hand" checked><span>Hand (9)</span></label>
+        <label class="pill"><input type="radio" name="preset" value="control"><span>Control (13)</span></label>
+        <label class="pill"><input type="radio" name="preset" value="burst"><span>Burst</span></label>
+        <label class="pill"><input type="radio" name="preset" value="long-context"><span>Long context</span></label>
+        <label class="pill"><input type="radio" name="preset" value="custom"><span>My CSV</span></label>
+      </div>
+      <div id="csvUploadWrap" class="csv-upload" hidden>
+        <label for="csvFile" class="sr-only">Upload KV trace CSV</label>
+        <input id="csvFile" type="file" accept=".csv,text/csv">
+        <span class="micro-note">Header: <code>id,arrival_step,prompt,output</code> (stays in this tab)</span>
+      </div>
+    </div>
+
+    <div class="control-block capacity-block">
+      <label class="field-item" for="capacityInput">
+        <span class="block-label">Capacity (KV)</span>
+        <input id="capacityInput" type="number" min="1" max="1073741824" step="1" value="9" required>
+      </label>
+      <label class="field-item" for="slotsInput">
+        <span class="block-label">Slots</span>
+        <input id="slotsInput" type="number" min="1" max="256" step="1" value="8" required>
+      </label>
+    </div>
+
+    <div class="control-block timing-block">
+      <details id="timingDetails">
+        <summary>Timing assumptions (ms, tok/ms)</summary>
+        <div class="timing-inputs">
+          <label for="baseMsInput">Base step (ms)<input id="baseMsInput" type="number" min="0" max="60000" step="any" value="2"></label>
+          <label for="prefillRateInput">Prefill / recompute (tok/ms)<input id="prefillRateInput" type="number" min="0.001" max="1000000" step="any" value="32"></label>
+          <label for="decodeMsInput">Decode / stream (ms)<input id="decodeMsInput" type="number" min="0" max="60000" step="any" value="0.5"></label>
+          <label for="swapOutRateInput">Swap out (tok/ms)<input id="swapOutRateInput" type="number" min="0.001" max="1000000" step="any" value="16"></label>
+          <label for="swapInRateInput">Swap in (tok/ms)<input id="swapInRateInput" type="number" min="0.001" max="1000000" step="any" value="16"></label>
+        </div>
+      </details>
+    </div>
+
+    <div class="control-block actions-block">
+      <button type="button" id="resetBtn" class="btn btn-quiet">Reset</button>
+      <button type="button" id="exportCsvBtn" class="btn btn-primary">Export CSV</button>
+    </div>
+  </form>
+</section>
+
+<main id="workspace" class="workspace" tabindex="-1">
+  <p id="statusMsg" class="status-banner" role="status" aria-live="polite">Loading hand case…</p>
+
+  <div id="labContent" hidden>
+    <section class="takeaway-band" aria-label="Operator takeaway">
+      <div class="takeaway-head">
+        <span class="takeaway-kicker">Tradeoff summary</span>
+        <span class="takeaway-note">Fixed integer arrival steps · ms vary by policy</span>
+      </div>
+      <p id="operatorTakeaway" class="takeaway-text"></p>
+      <p id="presetSummary" class="preset-summary"></p>
+      <p id="breakevenNote" class="breakeven-text"></p>
+    </section>
+
+    <section class="panel" aria-labelledby="chartHeading">
+      <div class="panel-head">
+        <div>
+          <h2 id="chartHeading">Latency comparison</h2>
+          <p class="panel-sub">Aligned horizontal bars scaled to the max value per metric across FIFO, Recompute, and Swap.</p>
+        </div>
+        <span class="unit-tag">Milliseconds (ms)</span>
+      </div>
+      <div id="policyChart" class="policy-chart" role="img" aria-label="Policy latency comparison bar chart"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="laneHeading">
+      <div class="panel-head">
+        <div>
+          <h2 id="laneHeading">Memory-lane timeline</h2>
+          <p class="panel-sub">Use ← / → arrow keys (or Home / End) when focused on the lane grid to inspect step ticks.</p>
+        </div>
+        <div class="lane-controls">
+          <div class="policy-tabs" role="radiogroup" aria-label="Inspected policy">
+            <label class="tab-pill"><input type="radio" name="viewPolicy" value="recompute" checked><span>Recompute</span></label>
+            <label class="tab-pill"><input type="radio" name="viewPolicy" value="swap"><span>Swap</span></label>
+            <label class="tab-pill"><input type="radio" name="viewPolicy" value="fifo"><span>FIFO</span></label>
+          </div>
+          <div id="windowControls" class="window-controls" hidden>
+            <button type="button" id="winPrevBtn" class="btn btn-quiet">← Earlier steps</button>
+            <span id="windowLabel" class="micro-note"></span>
+            <button type="button" id="winNextBtn" class="btn btn-quiet">Later steps →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="legend" aria-label="KV state legend">
+        <span class="leg"><i class="swatch st-prefill"></i>Prefill (0 emitted)</span>
+        <span class="leg"><i class="swatch st-decode"></i>Decode (+1 KV, +1 emit)</span>
+        <span class="leg"><i class="swatch st-restore"></i>Restore (0 emitted)</span>
+        <span class="leg"><i class="swatch st-evicted"></i>Evicted</span>
+        <span class="leg"><i class="swatch st-paused"></i>Paused</span>
+        <span class="leg"><i class="swatch st-waiting"></i>Waiting</span>
+      </div>
+
+      <div id="rowWindowControls" class="row-window-controls" hidden>
+        <button type="button" id="rowPrevBtn" class="btn btn-quiet">↑ Earlier requests</button>
+        <span id="rowWindowLabel" class="micro-note"></span>
+        <button type="button" id="rowNextBtn" class="btn btn-quiet">Later requests ↓</button>
+      </div>
+
+      <div class="timeline-split">
+        <div id="laneScroll" class="lane-scroll" tabindex="0" aria-label="Step-by-step memory lane timeline">
+          <table class="lane-table">
+            <thead id="laneHead"></thead>
+            <tbody id="laneBody"></tbody>
+          </table>
+        </div>
+
+        <aside id="stepInspector" class="inspector" aria-label="Selected step details" aria-live="polite">
+          <div class="inspector-head">
+            <h3 id="inspectorTitle">Step 1</h3>
+            <span id="inspectorTime" class="mono-dim"></span>
+          </div>
+          <div class="kv-meter-wrap" aria-hidden="true">
+            <div class="kv-meter">
+              <div id="kvMeterFill" class="kv-meter-fill"></div>
+            </div>
+            <div id="kvMeterCaption" class="kv-meter-caption"></div>
+          </div>
+          <dl id="inspectorStats" class="inspector-dl"></dl>
+          <div id="inspectorList" class="inspector-list"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="compareHeading">
+      <div class="panel-head">
+        <h2 id="compareHeading">Policy metrics table</h2>
+        <span class="unit-tag">Same arrivals &amp; capacity</span>
+      </div>
+      <div class="table-scroll">
+        <table class="metrics-table">
+          <thead>
+            <tr>
+              <th scope="col">Policy</th>
+              <th scope="col">Steps</th>
+              <th scope="col">Peak live KV</th>
+              <th scope="col">Peak rsvd KV</th>
+              <th scope="col">Evictions</th>
+              <th scope="col">Recomputed (tok)</th>
+              <th scope="col">Swap out / in (tok)</th>
+              <th scope="col">TTFT p95 (ms)</th>
+              <th scope="col">Worst gap (ms)</th>
+              <th scope="col">Makespan (ms)</th>
+            </tr>
+          </thead>
+          <tbody id="compareBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="ledgerHeading">
+      <div class="panel-head">
+        <h2 id="ledgerHeading">Eviction &amp; restore cost ledger</h2>
+        <span id="ledgerCount" class="unit-tag"></span>
+      </div>
+      <div id="ledgerWindowControls" class="row-window-controls" hidden>
+        <button type="button" id="ledgerPrevBtn" class="btn btn-quiet">← Earlier events</button>
+        <span id="ledgerWindowLabel" class="micro-note"></span>
+        <button type="button" id="ledgerNextBtn" class="btn btn-quiet">Later events →</button>
+      </div>
+      <div class="table-scroll">
+        <table class="ledger-table">
+          <thead>
+            <tr>
+              <th scope="col">Step</th>
+              <th scope="col">Event</th>
+              <th scope="col">Request</th>
+              <th scope="col">KV tokens</th>
+              <th scope="col">Emitted so far</th>
+              <th scope="col">Paused steps</th>
+              <th scope="col">Cost (ms)</th>
+              <th scope="col">Reason</th>
+            </tr>
+          </thead>
+          <tbody id="ledgerBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="footer">
+  <span>DecodeLane · Standalone KV growth model (separate from 16-token block reservations in <code>docs/engine.mjs</code>)</span>
+  <span>Simulated discrete-step timings</span>
+</footer>
+</body>
+</html>
